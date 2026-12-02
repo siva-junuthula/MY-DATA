@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<title>My Data</title>
+<style>
+:root{--ink:#0B0B0B;--mut:#5f5f5f;--radius:20px;--glass:rgba(255,255,255,.42);--glass-b:rgba(255,255,255,.75)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{font-family:"Plus Jakarta Sans","Segoe UI",system-ui,-apple-system,Arial,sans-serif;-webkit-font-smoothing:antialiased;background:#E9E9EB;color:var(--ink);font-size:15px;line-height:1.5;letter-spacing:-.005em;min-height:100vh;overflow-x:hidden}
+/* animated liquid background */
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(135deg,#F4F4F6,#DADADE)}
+.blob{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75;will-change:transform}
+.b1{width:46vw;height:46vw;left:-8vw;top:-10vw;background:radial-gradient(circle at 30% 30%,#2b2b2b,#0B0B0B 70%);opacity:.55;animation:f1 22s ease-in-out infinite alternate}
+.b2{width:40vw;height:40vw;right:-10vw;top:12vh;background:radial-gradient(circle at 60% 40%,#8b8b92,#3a3a3f 75%);opacity:.5;animation:f2 28s ease-in-out infinite alternate}
+.b3{width:36vw;height:36vw;left:28vw;bottom:-14vw;background:radial-gradient(circle at 40% 40%,#ffffff,#b9b9c0 75%);opacity:.95;animation:f3 24s ease-in-out infinite alternate}
+.b4{width:24vw;height:24vw;right:22vw;top:-6vw;background:radial-gradient(circle,#555,#111 75%);opacity:.35;animation:f2 19s ease-in-out infinite alternate-reverse}
+@keyframes f1{to{transform:translate(18vw,22vh) scale(1.2) rotate(40deg)}}
+@keyframes f2{to{transform:translate(-22vw,18vh) scale(.85)}}
+@keyframes f3{to{transform:translate(-20vw,-20vh) scale(1.25)}}
+.layout{display:grid;grid-template-columns:270px 1fr;min-height:100vh;width:100%}
+.glass{background:var(--glass);backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);border:1px solid var(--glass-b);box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(255,255,255,.25),0 10px 40px rgba(0,0,0,.10)}
+aside{margin:16px 0 16px 16px;border-radius:26px;padding:24px 16px;position:sticky;top:16px;height:calc(100vh - 32px);overflow:auto;color:#fff;background:linear-gradient(160deg,rgba(18,18,20,.82),rgba(40,40,44,.68));backdrop-filter:blur(30px) saturate(160%);-webkit-backdrop-filter:blur(30px) saturate(160%);border:1px solid rgba(255,255,255,.18);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 18px 50px rgba(0,0,0,.28)}
+.brand{display:flex;gap:12px;align-items:center;margin-bottom:26px;padding:0 8px}
+.avatar{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#fff,#cfcfd4);color:#0B0B0B;display:grid;place-items:center;flex-shrink:0;overflow:hidden;box-shadow:inset 0 1px 0 #fff,0 4px 14px rgba(0,0,0,.35)}
+.brand b{display:block;font-size:1.35rem;font-weight:800;line-height:1.25;letter-spacing:-.4px}.brand span{font-size:.72rem;color:#a6a6ad}
+aside a{display:flex;align-items:center;gap:10px;color:#d3d3d8;text-decoration:none;padding:11px 13px;border-radius:14px;font-size:.9rem;margin-bottom:3px;transition:.25s;position:relative;overflow:hidden}
+aside a i{font-style:normal;width:22px;font-size:.7rem;color:#85858c;font-variant-numeric:tabular-nums;letter-spacing:.5px;transition:.25s}
+aside a:hover,aside a.on{background:rgba(255,255,255,.14);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25);transform:translateX(3px)}
+aside a:hover i,aside a.on i{color:#fff}
+.side-actions{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);display:grid;gap:8px}
+main{padding:28px 34px 70px 28px;width:100%;min-width:0}
+.top{display:flex;gap:14px;align-items:center;margin-bottom:22px;flex-wrap:wrap}
+.top h1{font-size:2.5rem;font-weight:800;line-height:1.1;letter-spacing:-1.2px;flex:1;min-width:240px}
+.top h1 small{display:block;font-size:.82rem;color:var(--mut);font-weight:400;letter-spacing:0;margin-top:3px}
+#q{padding:13px 18px;border-radius:999px;width:min(340px,100%);font:inherit;color:var(--ink);outline:none;transition:.25s;background:var(--glass);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--glass-b);box-shadow:inset 0 1px 0 #fff,0 6px 24px rgba(0,0,0,.08)}
+#q:focus{background:rgba(255,255,255,.7);box-shadow:inset 0 1px 0 #fff,0 0 0 2px #0B0B0B,0 10px 30px rgba(0,0,0,.14)}
+.hero{border-radius:var(--radius);padding:22px 24px;margin-bottom:22px;display:grid;gap:16px;position:relative;overflow:hidden;animation:rise .7s both}
+.hero .id{display:flex;align-items:center;gap:16px}.hero .av{width:68px;height:68px;border-radius:22px;overflow:hidden;background:linear-gradient(145deg,#fff,#cfcfd4);display:grid;place-items:end center;flex-shrink:0;box-shadow:inset 0 1px 0 #fff,0 6px 18px rgba(0,0,0,.18)}
+.hero .nm{font-size:2rem;font-weight:800;line-height:1.15;letter-spacing:-.8px}
+.hero .cs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.hero .c{border-radius:16px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;background:rgba(255,255,255,.5);border:1px solid rgba(255,255,255,.8);box-shadow:inset 0 1px 0 #fff}
+.hero .c div{min-width:0}.hero .c small{display:block;font-size:.78rem;color:var(--mut);font-weight:500}.hero .c b{font-weight:600;font-size:.9rem;word-break:break-word}
+#content{display:grid;gap:22px}
+section{border-radius:var(--radius);overflow:hidden;display:grid;grid-template-columns:repeat(auto-fill,minmax(430px,1fr));position:relative;animation:rise .7s both}
+section:nth-child(2){animation-delay:.06s}section:nth-child(3){animation-delay:.12s}section:nth-child(4){animation-delay:.18s}section:nth-child(n+5){animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(22px) scale(.985)}to{opacity:1;transform:none}}
+.sh{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:10px;padding:16px 22px;border-bottom:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.28)}
+.sh h2{font-size:1.08rem;font-weight:700;letter-spacing:-.2px}
+.f{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:13px 22px;border-bottom:1px solid rgba(255,255,255,.55);transition:.25s;position:relative}
+.f:hover{background:rgba(255,255,255,.55);box-shadow:inset 3px 0 0 #0B0B0B}
+.k{grid-column:1/-1;font-size:.8rem;color:var(--mut);font-weight:500}
+.v{word-break:break-word;font-weight:600;font-size:1rem;letter-spacing:-.01em}.v.empty{color:#9a9a9a;font-weight:400;font-style:italic}
+.note{font-size:.7rem;color:#6b4a00;background:rgba(255,236,170,.85);border-radius:999px;padding:2px 9px;margin-left:8px;font-weight:600}
+.acts{display:flex;gap:6px}
+.btn{border:1px solid rgba(255,255,255,.25);background:linear-gradient(180deg,#2a2a2d,#0B0B0B);color:#fff;padding:8px 15px;border-radius:999px;font:inherit;font-size:.8rem;font-weight:600;letter-spacing:0;cursor:pointer;transition:transform .2s,box-shadow .2s,background .2s;white-space:nowrap;text-decoration:none;display:inline-block;box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 4px 14px rgba(0,0,0,.22)}
+.btn:hover{transform:translateY(-1px) scale(1.03);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 8px 20px rgba(0,0,0,.3)}
+.btn:active{transform:scale(.96)}
+.btn.o{background:rgba(255,255,255,.55);color:#0B0B0B;border:1px solid rgba(255,255,255,.9);box-shadow:inset 0 1px 0 #fff,0 3px 10px rgba(0,0,0,.08)}
+.btn.o:hover{background:#fff}
+.btn.w{background:linear-gradient(180deg,#fff,#d9d9de);color:#0B0B0B;border-color:#fff}
+.btn.ow{background:rgba(255,255,255,.08);color:#fff;border:1px solid rgba(255,255,255,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.15)}
+.btn.ow:hover{background:rgba(255,255,255,.18)}
+.btn.sm{padding:6px 13px;font-size:.74rem}
+.btn.done{background:linear-gradient(180deg,#3a3a3d,#1b1b1d);animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.12)}}
+#docs{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(400px,1fr))}
+.doc{display:flex;align-items:center;gap:14px;padding:15px 22px;border-bottom:1px solid rgba(255,255,255,.55);transition:.25s}
+.doc:hover{background:rgba(255,255,255,.55)}
+.ic{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,#2d2d31,#0B0B0B);color:#fff;display:grid;place-items:center;font-size:.66rem;font-weight:800;flex-shrink:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 12px rgba(0,0,0,.25)}
+.dm{flex:1;min-width:0}.dm b{display:block}.dm span{font-size:.76rem;color:var(--mut)}
+.up{grid-column:1/-1;margin:16px 22px 20px;border:1.5px dashed rgba(0,0,0,.35);border-radius:18px;padding:22px;text-align:center;color:var(--mut);cursor:pointer;transition:.25s;background:rgba(255,255,255,.3)}
+.up:hover,.up.over{border-color:#0B0B0B;color:#0B0B0B;background:rgba(255,255,255,.65);transform:scale(1.005)}
+.hid{display:none!important}
+#toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,100px);background:rgba(11,11,11,.88);backdrop-filter:blur(14px);color:#fff;padding:12px 24px;border-radius:999px;transition:.35s cubic-bezier(.2,.9,.3,1.3);z-index:99;font-size:.88rem;border:1px solid rgba(255,255,255,.2)}
+#toast.s{transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;background:rgba(10,10,12,.45);backdrop-filter:blur(10px);display:grid;place-items:center;z-index:60;padding:18px;animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+.modal .b{width:min(1100px,100%);max-height:94vh;padding:16px;border-radius:24px;background:rgba(255,255,255,.7);animation:rise .35s both}
+.modal .h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px}
+.modal iframe,.modal img{width:100%;height:78vh;border:0;object-fit:contain;background:rgba(255,255,255,.6);border-radius:16px}
+@media(max-width:860px){
+ .layout{grid-template-columns:1fr}
+ aside{position:sticky;top:8px;z-index:20;height:auto;margin:8px;display:flex;gap:6px;overflow-x:auto;padding:10px;align-items:center;border-radius:20px}
+ .brand,.side-actions{display:none}
+ aside a{white-space:nowrap;margin:0}
+ main{padding:14px 12px 60px}
+ section,#docs{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.bg,aside,.acts,.btn,#q{display:none!important}.layout{display:block}}
+.avatar svg,.hero .av svg{width:100%;height:100%;display:block}
+</style>
+</head>
+<body>
+<div class="bg"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span></div>
+<div class="layout">
+<aside id="side">
+  <div class="brand"><div><b>My Data</b></div></div>
+  <nav id="nav"></nav>
+  <div class="side-actions">
+    <button class="btn w sm" onclick="copyEverything()">Copy everything</button>
+    <button class="btn ow sm" onclick="exportEdits()">Backup my edits</button>
+    <button class="btn ow sm" onclick="document.getElementById('imp').click()">Restore edits</button>
+    <input type="file" id="imp" accept=".json" class="hid" onchange="importEdits(this.files[0])">
+  </div>
+</aside>
+<main>
+  <div class="top">
+    <h1></h1>
+    <input id="q" placeholder="Search any detail…" oninput="render()">
+  </div>
+  <div id="hero"></div>
+  <div id="content"></div>
+</main>
+</div>
+<div id="toast"></div>
+<div id="modal" class="modal hid" onclick="if(event.target===this)closeModal()"><div class="b"><div class="h"><b id="mt"></b><button class="btn sm" onclick="closeModal()">Close</button></div><div id="mb"></div></div></div>
+
+<script>
+/* ============ YOUR DATA (taken from your uploaded documents) ============ */
+const DATA=[
+ {id:'personal',title:'Personal Details',fields:[
+  ['name','Full name','JUNUTHULA SIVA SANKAR ACHARI'],
+  ['name_sm','Name (small letters)','Junuthula Siva Sankar Achari'],
+  ['father','Father\'s name','JUNUTHULA MADHAVACHARI'],
+  ['mother','Mother\'s name','JUNUTHULA VEERAMMA'],
+  ['dob','Date of birth','30/11/2003'],
+  ['dob_w','Date of birth (in words)','Thirtieth November Two Thousand Three'],
+  ['gender','Gender','Male'],
+  ['mole1','Identification mark 1','A mole on the right hand'],
+  ['mole2','Identification mark 2','A mole on the left shoulder'],
+  ['phone','Mobile number','9392774991'],
+  ['email','Email ID','sivajunuthula@gmail.com']
+ ]},
+ {id:'address',title:'Address',fields:[
+  ['addr_full','Full address','AKAVEEDU, RACHERLA, PRAKASAM DIST, ANDHRA PRADESH 523372'],
+  ['addr_vil','Village','Akaveedu'],
+  ['addr_mandal','Mandal','Racherla'],
+  ['addr_dist','District','Prakasam'],
+  ['addr_state','State','Andhra Pradesh'],
+  ['addr_pin','PIN code','523372']
+ ]},
+ {id:'identity',title:'Identity (Aadhaar & PAN)',fields:[
+  ['aadhaar','Aadhaar number','8903 4295 0594'],
+  ['aadhaar2','Aadhaar number (no spaces)','890342950594'],
+  ['aadhaar_iss','Aadhaar issued on','27/11/2011'],
+  ['pan','PAN number','OOHPS6606P']
+ ]},
+ {id:'community',title:'Community (OBC Certificate)',fields:[
+  ['cat','Category','OBC (Other Backward Classes)'],
+  ['caste','Community','Viswabrahmin / Viswakarma (Ausula, Kamsali, Kammari, Kanchari, Vadla or Vadrandi, Silpi)'],
+  ['obc_app','Application no.','OBC250726017140'],
+  ['obc_no','Certificate ref. no.','APGSWS AF 05479323'],
+  ['obc_date','Issue date','29/07/2025'],
+  ['obc_by','Issued by','Tahsildar, Racherla Mandal, Markapuram Revenue Division, Prakasam, Andhra Pradesh'],
+  ['obc_cl','Creamy layer','Does not belong to creamy layer']
+ ]},
+ {id:'ssc',title:'10th Class (SSC)',fields:[
+  ['ssc_board','Board','Board of Secondary Education, Andhra Pradesh'],
+  ['ssc_roll','Roll number','1916145716'],
+  ['ssc_cert','Certificate no.','SS 305890'],
+  ['ssc_pc','PC number','PC/16/15421/0305890/J6'],
+  ['ssc_school','School','Vidwan Unaided High School, Racherla, Prakasam District'],
+  ['ssc_exam','Exam held','March 2019'],
+  ['ssc_gpa','GPA','9.8'],
+  ['ssc_gr','Grade points','Telugu 10, Hindi 10, English 10, Mathematics 9, General Science 10, Social Studies 10'],
+  ['ssc_med','Medium','English'],
+  ['ssc_iss','Date of issue','14-05-2019']
+ ]},
+ {id:'inter',title:'Intermediate (12th)',fields:[
+  ['i_board','Board','Board of Intermediate Education, Andhra Pradesh'],
+  ['i_sl','Serial no.','U244703'],
+  ['i_reg','Registered no.','2107221937'],
+  ['i_exam','Exam held','March 2021'],
+  ['i_col','College','Sri Vasavi Junior College, Kandulapuram','verify'],
+  ['i_res','Result','Passed in A Grade'],
+  ['i_tot','Total marks','889 / 1000 (Eight Eight Nine)'],
+  ['i_pct','Percentage','88.9%'],
+  ['i_y1','I Year marks','English 81, Sanskrit 94, Maths-A 60, Maths-B 69, Physics 52, Chemistry 48 (Total 404)'],
+  ['i_y2','II Year marks','English 87, Sanskrit 96, Maths-A 65, Maths-B 71, Physics 54, Chemistry 52, Physics Practical 30, Chemistry Practical 30 (Total 485)'],
+  ['i_date','Date of issue','23-07-2021']
+ ]},
+ {id:'btech',title:'B.Tech (JNTU Kakinada)',fields:[
+  ['b_uni','University','Jawaharlal Nehru Technological University Kakinada (JNTUK)'],
+  ['b_col','College','Krishna Chaitanya Institute of Technology & Sciences, Markapuram'],
+  ['b_deg','Degree & branch','B.Tech - CSE (Artificial Intelligence)'],
+  ['b_ht','Hall ticket no.','22JU1A4351'],
+  ['b_adm','Year of admission','2022 - 2023'],
+  ['b_exam','Final exam','April 2026'],
+  ['b_res','Result declared','May 2026'],
+  ['b_cgpa','CGPA','7.33'],
+  ['b_cr','Total credits','160'],
+  ['b_cls','Class awarded','First Class'],
+  ['b_pcsl','Provisional certificate Sl. no.','K 00729415'],
+  ['b_pcno','Provisional certificate PC no.','2026SEP07BT2879'],
+  ['b_pcd','Provisional certificate date','07-09-2026'],
+  ['b_cmm','CMM no.','K 00684983'],
+  ['b_ser','Marks memo serial no.','474286']
+ ]}
+];
+const FILES=[
+ ['Aadhaar Card.pdf','Aadhaar Card','Identity'],
+ ['PAN Card.pdf','PAN Card','Identity'],
+ ['OBC Certificate.pdf','OBC Certificate','Community'],
+ ['10th SSC Memo.pdf','10th SSC Memo','Education'],
+ ['Intermediate Memo.pdf','Intermediate Memo','Education'],
+ ['BTech Provisional Certificate.pdf','B.Tech Provisional Certificate','Education'],
+ ['BTech Consolidated Marks Memo.pdf','B.Tech Consolidated Marks Memo','Education'],
+ ['Signature.jpg','My Signature','Identity']
+];
+
+/* ============ helpers ============ */
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('s');setTimeout(()=>t.classList.remove('s'),1500)}
+async function copyText(t,btn){
+  try{await navigator.clipboard.writeText(t)}catch{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}
+  if(btn){const o=btn.textContent;btn.textContent='Copied';btn.classList.add('done');setTimeout(()=>{btn.textContent=o;btn.classList.remove('done')},1100)}else toast('Copied');
+}
+const LS='sivaVault_';
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem(LS+k))??d}catch{return d}};
+const save=(k,v)=>localStorage.setItem(LS+k,JSON.stringify(v));
+let edits=load('edits',{});          // id -> overridden value
+let custom=load('custom',{});        // sectionId -> [[id,label,value]]
+const allFields=s=>[...s.fields.map(f=>({id:f[0],k:f[1],v:edits[f[0]]!==undefined?edits[f[0]]:f[2],note:f[3]===true?'':f[3],base:true})),...(custom[s.id]||[]).map(f=>({id:f[0],k:f[1],v:edits[f[0]]!==undefined?edits[f[0]]:f[2],custom:true}))];
+
+/* ============ render ============ */
+function heroHTML(){
+  const g=id=>findField(id).v;
+  const items=[['Mobile','phone'],['Email','email'],['Address','addr_full']];
+  return `<div class="hero glass"><div class="cs">${items.map(i=>`<div class="c"><div><small>${i[0]}</small><b>${esc(g(i[1]))}</b></div><button class="btn sm" onclick="copyField('${i[1]}',this)">Copy</button></div>`).join('')}</div></div>`;
+}
+function render(){
+  const q=$('q').value.trim().toLowerCase();
+  $('hero').innerHTML=q?'':heroHTML();
+  let h='';
+  DATA.forEach(s=>{
+    let fs=allFields(s);
+    if(q)fs=fs.filter(f=>(f.k+' '+f.v).toLowerCase().includes(q));
+    if(q&&!fs.length)return;
+    h+=`<section class="glass" id="${s.id}"><div class="sh"><h2>${esc(s.title)}</h2>
+      <div class="acts"><button class="btn o sm" onclick="addField('${s.id}')">+ Add</button><button class="btn sm" onclick="copySection('${s.id}',this)">Copy section</button></div></div>`;
+    fs.forEach(f=>{
+      h+=`<div class="f"><div class="k">${esc(f.k)}</div>
+        <div class="v ${f.v?'':'empty'}">${f.v?esc(f.v):'Not added yet'}${f.note?`<span class="note">${esc(f.note)}</span>`:''}</div>
+        <div class="acts"><button class="btn sm" ${f.v?'':'disabled style="opacity:.35"'} onclick="copyField('${f.id}',this)">Copy</button>
+        <button class="btn o sm" onclick="editField('${f.id}')">Edit</button>${f.custom?`<button class="btn o sm" onclick="delField('${s.id}','${f.id}')">Remove</button>`:''}</div></div>`;
+    });
+    h+='</section>';
+  });
+  if(!q||'documents'.includes(q)||'download upload'.includes(q))h+=docsSection();
+  $('content').innerHTML=h||'<p style="color:#777;padding:30px;text-align:center">Nothing found.</p>';
+  renderDocs();
+}
+function findField(id){for(const s of DATA){const f=allFields(s).find(x=>x.id===id);if(f)return f}}
+function copyField(id,b){copyText(findField(id).v,b)}
+function copySection(id,b){const s=DATA.find(x=>x.id===id);copyText(s.title+'\n'+allFields(s).filter(f=>f.v).map(f=>f.k+': '+f.v).join('\n'),b)}
+function copyEverything(){copyText(DATA.map(s=>s.title.toUpperCase()+'\n'+allFields(s).filter(f=>f.v).map(f=>f.k+': '+f.v).join('\n')).join('\n\n'))}
+function editField(id){const f=findField(id);const n=prompt('Edit "'+f.k+'"',f.v);if(n===null)return;edits[id]=n.trim();save('edits',edits);render()}
+function addField(sid){
+  const k=prompt('Field name (e.g. Blood group, Passport no.)');if(!k)return;
+  const v=prompt('Value for "'+k+'"')??'';
+  (custom[sid]=custom[sid]||[]).push(['c_'+Date.now(),k.trim(),v.trim()]);save('custom',custom);render();
+}
+function delField(sid,id){if(!confirm('Remove this field?'))return;custom[sid]=custom[sid].filter(f=>f[0]!==id);delete edits[id];save('custom',custom);save('edits',edits);render()}
+
+/* ============ nav ============ */
+$('nav').innerHTML=[...DATA.map((s,i)=>`<a href="#${s.id}"><i>${String(i+1).padStart(2,'0')}</i>${esc(s.title.replace(/ \(.*\)/,''))}</a>`),`<a href="#documents"><i>${String(DATA.length+1).padStart(2,'0')}</i>Documents</a>`].join('');
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-20% 0px -70% 0px'});
+setTimeout(()=>document.querySelectorAll('section').forEach(s=>obs.observe(s)),300);
+
+/* ============ documents ============ */
+function docsSection(){return `<section class="glass" id="documents"><div class="sh"><h2>My Documents</h2><button class="btn o sm" onclick="$('fin').click()">+ Upload</button></div>
+  <div id="docs"></div>
+  <div class="up" id="drop" onclick="$('fin').click()">Drop more documents here, or click to upload. They are stored privately in this browser.</div>
+  <input type="file" id="fin" multiple class="hid" onchange="addFiles(this.files)"></section>`}
+let db;
+const openDB=()=>new Promise((res,rej)=>{const r=indexedDB.open('sivaVault',1);r.onupgradeneeded=()=>r.result.createObjectStore('docs',{keyPath:'id'});r.onsuccess=()=>{db=r.result;res()};r.onerror=()=>rej()});
+const st=m=>db.transaction('docs',m).objectStore('docs');
+const dbAll=()=>new Promise(r=>{const q=st('readonly').getAll();q.onsuccess=()=>r(q.result)});
+const dbPut=d=>new Promise(r=>{const q=st('readwrite').put(d);q.onsuccess=()=>r()});
+const dbDel=id=>new Promise(r=>{const q=st('readwrite').delete(id);q.onsuccess=()=>r()});
+const dbGet=id=>new Promise(r=>{const q=st('readonly').get(id);q.onsuccess=()=>r(q.result)});
+const size=b=>b<1048576?(b/1024).toFixed(0)+' KB':(b/1048576).toFixed(1)+' MB';
+async function renderDocs(){
+  const el=$('docs');if(!el)return;
+  const q=$('q').value.trim().toLowerCase();
+  let h=FILES.filter(f=>!q||(f[1]+f[2]).toLowerCase().includes(q)).map(f=>`<div class="doc"><div class="ic">${f[0].split('.').pop().toUpperCase()}</div>
+    <div class="dm"><b>${esc(f[1])}</b><span>${esc(f[2])}</span></div>
+    <div class="acts"><button class="btn o sm" onclick="prev('documents/${encodeURIComponent(f[0])}','${esc(f[1])}')">View</button>
+    <a class="btn sm" href="documents/${encodeURIComponent(f[0])}" download="${esc(f[0])}">Download</a></div></div>`).join('');
+  if(db){const mine=(await dbAll()).sort((a,b)=>b.added-a.added);
+    h+=mine.map(d=>`<div class="doc"><div class="ic">${esc((d.name.split('.').pop()||'FILE').slice(0,4).toUpperCase())}</div>
+    <div class="dm"><b>${esc(d.name)}</b><span>Uploaded by me | ${size(d.size)}</span></div>
+    <div class="acts"><button class="btn o sm" onclick="prevMine('${d.id}')">View</button><button class="btn sm" onclick="dlMine('${d.id}')">Download</button><button class="btn o sm" onclick="rmMine('${d.id}')">Remove</button></div></div>`).join('')}
+  el.innerHTML=h||'<p style="padding:18px;color:#777">No documents match.</p>';
+  const dr=$('drop');if(dr){['dragover','dragenter'].forEach(e=>dr.addEventListener(e,ev=>{ev.preventDefault();dr.classList.add('over')}));['dragleave','drop'].forEach(e=>dr.addEventListener(e,ev=>{ev.preventDefault();dr.classList.remove('over')}));dr.addEventListener('drop',ev=>addFiles(ev.dataTransfer.files))}
+}
+async function addFiles(fl){for(const f of fl)await dbPut({id:Date.now()+Math.random().toString(36).slice(2,6),name:f.name,type:f.type,size:f.size,added:Date.now(),blob:f});toast(fl.length+' file(s) saved');renderDocs()}
+let cu;
+function showModal(src,name,type){cu=src;$('mt').textContent=name;$('mb').innerHTML=/image|jpg|jpeg|png/i.test(type)?`<img src="${src}">`:`<iframe src="${src}"></iframe>`;$('modal').classList.remove('hid')}
+function prev(src,name){showModal(src,name,src.split('.').pop())}
+async function prevMine(id){const d=await dbGet(id);showModal(URL.createObjectURL(d.blob),d.name,d.type||d.name)}
+function closeModal(){$('modal').classList.add('hid');$('mb').innerHTML='';if(cu&&cu.startsWith('blob:'))URL.revokeObjectURL(cu)}
+async function dlMine(id){const d=await dbGet(id);const u=URL.createObjectURL(d.blob);const a=document.createElement('a');a.href=u;a.download=d.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),2000)}
+async function rmMine(id){if(confirm('Delete this uploaded document?')){await dbDel(id);renderDocs()}}
+
+/* ============ backup of edits ============ */
+function exportEdits(){const u=URL.createObjectURL(new Blob([JSON.stringify({edits,custom},null,1)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='my-vault-edits.json';a.click();toast('Backup downloaded')}
+async function importEdits(f){if(!f)return;try{const d=JSON.parse(await f.text());edits=d.edits||{};custom=d.custom||{};save('edits',edits);save('custom',custom);render();toast('Restored')}catch{toast('Invalid file')}}
+
+
+openDB().then(render).catch(render);
+render();
+</script>
+</body>
+</html>
